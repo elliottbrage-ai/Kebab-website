@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebab Shop</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .font-display {
+      font-family: 'Righteous', cursive;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .hero-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 87, 34, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.1) 0%, transparent 50%);
+    }
+    
+    .menu-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .pulse-animation {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+    
+    .price-badge {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .price-badge:hover {
+      transform: scale(1.1);
+    }
+    
+    .menu-item-emoji {
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+    
+    .menu-card:hover .menu-item-emoji {
+      transform: rotate(10deg) scale(1.1);
+    }
+    
+    .icon-bounce {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    
+    .icon-bounce:hover {
+      animation: bounce 0.6s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    .shake-on-hover {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    
+    .shake-on-hover:hover {
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-5deg); }
+      75% { transform: translateX(5px) rotate(5deg); }
+    }
+    
+    .order-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: rgba(255, 87, 34, 0.1);
+      border-radius: 25px;
+      font-weight: 600;
+    }
+    
+    .counter-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #ff5722;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .counter-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(255, 87, 34, 0.4);
+    }
+    
+    .counter-btn:active {
+      transform: scale(0.95);
+    }
+    
+    .total-order {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #ff5722;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 50px;
+      box-shadow: 0 8px 24px rgba(255, 87, 34, 0.4);
+      font-weight: bold;
+      z-index: 100;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: none;
+    }
+    
+    .total-order.visible {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+    
+    .total-order:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(255, 87, 34, 0.5);
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateY(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: currentColor;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .social-link {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      display: inline-block;
+    }
+    
+    .social-link:hover {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+    
+    .checkout-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .checkout-modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .checkout-content {
+      background: white;
+      border-radius: 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .checkout-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #666;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .close-btn:hover {
+      background: #f0f0f0;
+      color: #000;
+    }
+    
+    .checkout-body {
+      padding: 24px;
+    }
+    
+    .order-summary {
+      background: #f9f9f9;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    
+    .order-total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: #fff3e0;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .form-label {
+      font-weight: 600;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .form-input {
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #ff5722;
+    }
+    
+    .submit-order-btn {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    
+    .submit-order-btn:hover {
+      background: #e64a19;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 87, 34, 0.4);
+    }
+    
+    .submit-order-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+  <!-- Removed invalid @view-transition CSS rule -->
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="root" class="w-full h-full overflow-auto"><!-- Navigation -->
+   <nav id="nav" class="w-full sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+     <div class="flex items-center gap-3">
+      <div id="nav-icon" class="text-4xl">
+         
+      </div>
+      <div>
+       <h1 id="nav-shop-name" class="font-display text-2xl font-bold"></h1>
+       <p id="nav-tagline" class="text-sm opacity-90"></p>
+      </div>
+     </div>
+     <div class="flex gap-6"><a href="#menu" class="nav-link font-medium hover:opacity-80 transition-opacity">Meny</a> <a href="#contact" class="nav-link font-medium hover:opacity-80 transition-opacity">Kontakt</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="hero" class="w-full hero-pattern py-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+     <div class="text-7xl mb-6 shake-on-hover">
+      🥙
+     </div>
+     <h2 id="hero-title" class="font-display text-5xl md:text-6xl font-bold mb-6"></h2>
+     <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto"></p><a href="#menu" id="cta-button" class="inline-block px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all hover:scale-105"> Se Meny </a>
+    </div>
+   </section><!-- Menu Section -->
+   <section id="menu" class="w-full py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h3 id="menu-title" class="font-display text-4xl md:text-5xl font-bold text-center mb-4"></h3>
+     <p id="menu-subtitle" class="text-center text-lg opacity-75 mb-12">Fersk laget med autentiske krydder og premium ingredienser</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Menu Item 1 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🌯
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Kylling Kebab</h4>
+        <p class="opacity-75 text-center mb-4">Mørt marinert kylling med ferske grønnsaker og vår signatur saus</p>
+        <p class="text-center font-bold text-2xl price-badge">$8.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(0)">   </button> <span id="count-0">0</span> <button class="counter-btn" onclick="incrementItem(0, 8.99)">+</button>
+        </div>
+       </div>
+      </div><!-- Menu Item 2 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🥙
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Lamme Kebab</h4>
+        <p class="opacity-75 text-center mb-4">Premium lamme krydret til perfeksjon med tradisjonelle krydder</p>
+        <p class="text-center font-bold text-2xl price-badge">$10.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(1)">−</button> <span id="count-1">0</span> <button class="counter-btn" onclick="incrementItem(1, 10.99)">+</button>
+        </div>
+       </div>
+      </div><!-- Menu Item 3 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🌱
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Vegetar Kebab</h4>
+        <p class="opacity-75 text-center mb-4">Grillede grønnsaker og falafel med tahinisaus</p>
+        <p class="text-center font-bold text-2xl price-badge">$7.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(2)">−</button> <span id="count-2">0</span> <button class="counter-btn" onclick="incrementItem(2, 7.99)">+</button>
+        </div>
+       </div>
+      </div><!-- Menu Item 4 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🍟
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Kebab Boks</h4>
+        <p class="opacity-75 text-center mb-4">Ditt valg av kebab med ris, salat og sprø pommes frites</p>
+        <p class="text-center font-bold text-2xl price-badge">$12.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(3)">  </button> <span id="count-3">0</span> <button class="counter-btn" onclick="incrementItem(3, 12.99)">+</button>
+        </div>
+       </div>
+      </div><!-- Menu Item 5 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🥗
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Kebab Salat</h4>
+        <p class="opacity-75 text-center mb-4">Fersk salat toppet med ditt valg av kebab kjøtt</p>
+        <p class="text-center font-bold text-2xl price-badge">$9.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(4)">−</button> <span id="count-4">0</span> <button class="counter-btn" onclick="incrementItem(4, 9.99)">+</button>
+        </div>
+       </div>
+      </div><!-- Menu Item 6 -->
+      <div class="menu-card rounded-2xl overflow-hidden shadow-lg">
+       <div class="p-6">
+        <div class="menu-item-emoji text-5xl mb-4 text-center">
+         🥤
+        </div>
+        <h4 class="font-display text-2xl font-bold mb-2 text-center">Kombomeny</h4>
+        <p class="opacity-75 text-center mb-4">Valgfri kebab med pommes frites og en drikke</p>
+        <p class="text-center font-bold text-2xl price-badge">$11.99</p>
+        <div class="order-counter" style="justify-content: center;"><button class="counter-btn" onclick="decrementItem(5)">−</button> <span id="count-5">0</span> <button class="counter-btn" onclick="incrementItem(5, 11.99)">+</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="w-full py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <h3 id="contact-title" class="font-display text-4xl md:text-5xl font-bold mb-12"></h3>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="p-6 rounded-2xl shadow-lg">
+       <div class="text-4xl mb-3 icon-bounce">
+        📍
+       </div>
+       <h4 class="font-bold text-xl mb-2">Adresse</h4>
+       <p id="contact-address" class="opacity-75"></p>
+      </div>
+      <div class="p-6 rounded-2xl shadow-lg">
+       <div class="text-4xl mb-3 icon-bounce">
+        📞
+       </div>
+       <h4 class="font-bold text-xl mb-2">Telefon</h4>
+       <p id="contact-phone" class="opacity-75"></p>
+      </div>
+      <div class="p-6 rounded-2xl shadow-lg">
+       <div class="text-4xl mb-3 icon-bounce">
+          
+       </div>
+       <h4 class="font-bold text-xl mb-2">Åpningstider</h4>
+       <p id="contact-hours" class="opacity-75"></p>
+      </div>
+     </div>
+     <div class="flex justify-center gap-6 mt-8"><a href="https://www.facebook.com/kebabhuset" target="_blank" rel="noopener noreferrer" class="social-link text-4xl icon-bounce" title="Facebook">📘</a> <a href="https://www.instagram.com/kebabhuset" target="_blank" rel="noopener noreferrer" class="social-link text-4xl icon-bounce" title="Instagram">📷</a> <a href="https://twitter.com/kebabhuset" target="_blank" rel="noopener noreferrer" class="social-link text-4xl icon-bounce" title="Twitter">🐦</a> <a href="https://www.tiktok.com/@kebabhuset" target="_blank" rel="noopener noreferrer" class="social-link text-4xl icon-bounce" title="TikTok">🎵</a> <a href="https://www.youtube.com/@kebabhuset" target="_blank" rel="noopener noreferrer" class="social-link text-4xl icon-bounce" title="YouTube">📺</a>
+     </div>
+     <p class="text-lg opacity-75 mt-6">Følg oss for spesialtilbud og oppdateringer! 📱</p>
+    </div>
+   </section><!-- Footer -->
+   <footer id="footer" class="w-full py-8 px-6 text-center border-t">
+    <p class="opacity-75">© 2024 <span id="footer-shop-name"></span>. Alle rettigheter reservert.</p>
+   </footer><!-- Floating Order Total -->
+   <div id="order-total" class="total-order" onclick="openCheckout()">
+    <div style="display: flex; align-items: center; gap: 12px;"><span>🛒</span> <span>Totalt: <span id="total-amount">0.00</span> kr</span> <span style="margin-left: 8px;">(<span id="total-items">0</span> varer)</span>
+    </div>
+   </div><!-- Checkout Modal -->
+   <div id="checkout-modal" class="checkout-modal">
+    <div class="checkout-content">
+     <div class="checkout-header">
+      <h2 class="font-display text-3xl font-bold">Bestilling 🛒</h2><button class="close-btn" onclick="closeCheckout()">✕</button>
+     </div>
+     <div class="checkout-body">
+      <h3 class="font-bold text-xl mb-4">Din Bestilling</h3>
+      <div id="order-summary" class="order-summary"></div>
+      <div class="order-total-line">
+       <div style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span class="font-bold text-lg">Delsum:</span> <span class="font-bold text-lg"><span id="checkout-subtotal">0.00</span> kr</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;"><span>Leveringsgebyr:</span> <span><span id="delivery-fee">49.00</span> kr</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;"><span class="font-bold text-xl">Totalt:</span> <span class="font-bold text-2xl"><span id="checkout-total">0.00</span> kr</span>
+        </div>
+       </div>
+      </div>
+      <div class="delivery-area-section" style="background: #f0f7ff; border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+       <h3 class="font-bold text-lg mb-3">📍 Vårt Leveringsområde - Bergen</h3>
+       <div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
+        <svg viewbox="0 0 500 450" style="width: 100%; height: auto;"><defs><!-- Satellite-style patterns -->
+          <pattern id="urbanPattern" x="0" y="0" width="4" height="4" patternunits="userSpaceOnUse">
+           <rect width="4" height="4" fill="#c4c4c4" />
+           <rect width="2" height="2" fill="#d8d8d8" />
+          </pattern>
+          <pattern id="forestPattern" x="0" y="0" width="3" height="3" patternunits="userSpaceOnUse">
+           <rect width="3" height="3" fill="#4a6741" />
+           <circle cx="1" cy="1" r="0.5" fill="#3d5736" />
+          </pattern>
+          <pattern id="mountainPattern" x="0" y="0" width="5" height="5" patternunits="userSpaceOnUse">
+           <rect width="5" height="5" fill="#7d6e5c" />
+           <path d="M 0 5 L 2.5 0 L 5 5 Z" fill="#6b5e4f" />
+          </pattern>
+          <radialgradient id="waterGradient">
+           <stop offset="0%" style="stop-color:#1e4d7b;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#2a5f8f;stop-opacity:1" />
+          </radialgradient>
+         </defs> <!-- Base water/fjord --> <rect width="500" height="450" fill="url(#waterGradient)" /> <!-- Fjord details - irregular coastline --> <path d="M 0 150 Q 20 160, 40 155 Q 60 150, 80 160 L 90 200 Q 100 220, 85 240 Q 70 260, 60 280 L 50 320 Q 45 340, 40 360 L 0 360 Z" fill="#2a5f8f" /> <path d="M 500 180 Q 480 175, 460 185 L 450 220 Q 445 240, 455 260 L 470 300 Q 480 320, 490 340 L 500 360 L 500 180 Z" fill="#2a5f8f" /> <!-- Mountains - detailed terrain --> <g opacity="0.9"><!-- Ulriken area -->
+          <ellipse cx="380" cy="120" rx="60" ry="45" fill="url(#mountainPattern)" />
+          <ellipse cx="390" cy="115" rx="40" ry="30" fill="#8d7e6c" />
+          <path d="M 360 135 Q 380 100, 400 135" stroke="#6b5e4f" stroke-width="1.5" fill="none" /> <!-- Fløyen area -->
+          <ellipse cx="280" cy="160" rx="45" ry="35" fill="url(#mountainPattern)" />
+          <ellipse cx="285" cy="155" rx="30" ry="25" fill="#8d7e6c" /> <!-- Løvstakken -->
+          <ellipse cx="140" cy="200" rx="40" ry="30" fill="url(#mountainPattern)" />
+          <ellipse cx="145" cy="195" rx="25" ry="20" fill="#8d7e6c" />
+         </g> <!-- Forest areas --> <g opacity="0.8">
+          <ellipse cx="200" cy="140" rx="35" ry="25" fill="url(#forestPattern)" />
+          <ellipse cx="320" cy="190" rx="40" ry="30" fill="url(#forestPattern)" />
+          <ellipse cx="180" cy="250" rx="30" ry="20" fill="url(#forestPattern)" />
+          <ellipse cx="350" cy="240" rx="35" ry="25" fill="url(#forestPattern)" />
+         </g> <!-- Main urban area - Bergen city center --> <g><!-- Central city -->
+          <path d="M 200 220 L 240 210 L 280 220 L 300 240 L 290 270 L 270 290 L 230 295 L 190 280 L 180 250 Z" fill="url(#urbanPattern)" /> <!-- Dense city blocks with roads -->
+          <rect x="210" y="225" width="8" height="12" fill="#e8e8e8" />
+          <rect x="222" y="225" width="8" height="12" fill="#e8e8e8" />
+          <rect x="234" y="225" width="8" height="12" fill="#e8e8e8" />
+          <rect x="246" y="225" width="8" height="12" fill="#e8e8e8" />
+          <rect x="258" y="228" width="8" height="12" fill="#e8e8e8" />
+          <rect x="210" y="242" width="8" height="12" fill="#e8e8e8" />
+          <rect x="222" y="242" width="8" height="12" fill="#e8e8e8" />
+          <rect x="234" y="242" width="8" height="12" fill="#e8e8e8" />
+          <rect x="246" y="242" width="8" height="12" fill="#e8e8e8" />
+          <rect x="258" y="244" width="8" height="12" fill="#e8e8e8" />
+          <rect x="210" y="259" width="8" height="12" fill="#e8e8e8" />
+          <rect x="222" y="259" width="8" height="12" fill="#e8e8e8" />
+          <rect x="234" y="259" width="8" height="12" fill="#e8e8e8" />
+          <rect x="246" y="259" width="8" height="12" fill="#e8e8e8" />
+          <rect x="258" y="260" width="8" height="12" fill="#e8e8e8" />
+         </g> <!-- Suburban areas --> <g opacity="0.9"><!-- Årstad -->
+          <ellipse cx="280" cy="310" rx="30" ry="20" fill="#d4d4d4" />
+          <rect x="270" y="305" width="5" height="6" fill="#e8e8e8" />
+          <rect x="278" y="305" width="5" height="6" fill="#e8e8e8" />
+          <rect x="286" y="308" width="5" height="6" fill="#e8e8e8" /> <!-- Laksevåg -->
+          <ellipse cx="160" cy="280" rx="28" ry="18" fill="#d4d4d4" />
+          <rect x="152" y="275" width="5" height="6" fill="#e8e8e8" />
+          <rect x="160" y="275" width="5" height="6" fill="#e8e8e8" /> <!-- Fyllingsdalen -->
+          <ellipse cx="140" cy="320" rx="25" ry="18" fill="#d4d4d4" />
+          <rect x="133" y="315" width="5" height="6" fill="#e8e8e8" />
+          <rect x="141" y="318" width="5" height="6" fill="#e8e8e8" /> <!-- Sandviken -->
+          <ellipse cx="260" cy="180" rx="25" ry="16" fill="#d4d4d4" />
+          <rect x="254" y="176" width="5" height="5" fill="#e8e8e8" />
+          <rect x="262" y="178" width="5" height="5" fill="#e8e8e8" /> <!-- Møhlenpris -->
+          <ellipse cx="190" cy="210" rx="22" ry="15" fill="#d4d4d4" />
+          <rect x="185" y="207" width="4" height="5" fill="#e8e8e8" />
+          <rect x="192" y="208" width="4" height="5" fill="#e8e8e8" /> <!-- Nordnes -->
+          <ellipse cx="220" cy="270" rx="20" ry="14" fill="#d4d4d4" />
+          <rect x="216" y="267" width="4" height="5" fill="#e8e8e8" />
+         </g> <!-- Major roads - satellite view --> <g stroke="#5a5a5a" stroke-width="3" fill="none" opacity="0.8">
+          <path d="M 240 250 L 280 240 L 320 245" />
+          <path d="M 240 250 L 200 240 L 160 250" />
+          <path d="M 240 250 L 240 200 L 250 170" />
+          <path d="M 240 250 L 260 290 L 280 310" />
+          <path d="M 240 250 L 200 280 L 160 300" />
+         </g> <!-- Secondary roads --> <g stroke="#6b6b6b" stroke-width="1.5" fill="none" opacity="0.6">
+          <path d="M 220 235 L 200 220" />
+          <path d="M 260 240 L 280 225" />
+          <path d="M 230 265 L 220 285" />
+          <path d="M 255 265 L 270 285" />
+         </g> <!-- Delivery radius --> <circle cx="240" cy="250" r="90" fill="none" stroke="#4CAF50" stroke-width="3" stroke-dasharray="8,4" opacity="0.7" /> <circle cx="240" cy="250" r="90" fill="#4CAF50" opacity="0.15" /> <!-- Restaurant location --> <g>
+          <circle cx="240" cy="250" r="8" fill="#ff5722" stroke="white" stroke-width="2.5" />
+          <circle cx="240" cy="250" r="14" fill="none" stroke="#ff5722" stroke-width="2" opacity="0.5">
+           <animate attributename="r" from="14" to="20" dur="1.5s" repeatcount="indefinite" />
+           <animate attributename="opacity" from="0.5" to="0" dur="1.5s" repeatcount="indefinite" />
+          </circle>
+         </g> <!-- Labels with white background for readability --> <g>
+          <rect x="240" y="218" width="90" height="16" fill="white" opacity="0.9" rx="3" />
+          <text x="285" y="230" text-anchor="middle" font-size="12" font-weight="bold" fill="#ff5722">
+           🏪 Kebabhuset
+          </text>
+         </g> <!-- Neighborhood labels --> <g font-size="10" font-weight="600"><!-- Sentrum -->
+          <rect x="228" y="262" width="24" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="240" y="270" text-anchor="middle" fill="#2b2b2b">
+           Sentrum
+          </text>
+          <circle cx="240" cy="280" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Nordnes -->
+          <rect x="208" y="275" width="24" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="220" y="283" text-anchor="middle" fill="#2b2b2b">
+           Nordnes
+          </text>
+          <circle cx="220" cy="270" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Sandviken -->
+          <rect x="248" y="168" width="30" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="263" y="176" text-anchor="middle" fill="#2b2b2b">
+           Sandviken
+          </text>
+          <circle cx="260" cy="180" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Møhlenpris -->
+          <rect x="172" y="198" width="36" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="190" y="206" text-anchor="middle" fill="#2b2b2b">
+           Møhlenpris
+          </text>
+          <circle cx="190" cy="210" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Årstad -->
+          <rect x="270" y="318" width="24" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="282" y="326" text-anchor="middle" fill="#2b2b2b">
+           Årstad
+          </text>
+          <circle cx="280" cy="310" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Laksevåg -->
+          <rect x="148" y="288" width="30" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="163" y="296" text-anchor="middle" fill="#2b2b2b">
+           Laksevåg
+          </text>
+          <circle cx="160" cy="280" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Fyllingsdalen -->
+          <rect x="118" y="328" width="44" height="12" fill="white" opacity="0.85" rx="2" />
+          <text x="140" y="336" text-anchor="middle" fill="#2b2b2b">
+           Fyllingsdalen
+          </text>
+          <circle cx="140" cy="320" r="4" fill="#4CAF50" stroke="white" stroke-width="1" /> <!-- Outside zones -->
+          <g opacity="0.7">
+           <rect x="415" y="95" width="20" height="12" fill="white" opacity="0.85" rx="2" />
+           <text x="425" y="103" text-anchor="middle" fill="#f44336">
+            Sotra
+           </text>
+           <circle cx="425" cy="115" r="4" fill="#f44336" stroke="white" stroke-width="1" />
+           <line x1="423" y1="113" x2="427" y2="117" stroke="white" stroke-width="1.5" />
+           <line x1="427" y1="113" x2="423" y2="117" stroke="white" stroke-width="1.5" />
+          </g>
+          <g opacity="0.7">
+           <rect x="52" cy="378" width="24" height="12" fill="white" opacity="0.85" rx="2" />
+           <text x="64" y="386" text-anchor="middle" fill="#f44336">
+            Askøy
+           </text>
+           <circle cx="64" cy="395" r="4" fill="#f44336" stroke="white" stroke-width="1" />
+           <line x1="62" y1="393" x2="66" y2="397" stroke="white" stroke-width="1.5" />
+           <line x1="66" y1="393" x2="62" y2="397" stroke="white" stroke-width="1.5" />
+          </g>
+         </g> <!-- Scale indicator --> <g transform="translate(20, 420)">
+          <line x1="0" y1="0" x2="50" y2="0" stroke="#333" stroke-width="2" />
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="#333" stroke-width="2" />
+          <line x1="50" y1="-3" x2="50" y2="3" stroke="#333" stroke-width="2" />
+          <rect x="-5" y="-12" width="60" height="14" fill="white" opacity="0.9" rx="2" />
+          <text x="25" y="-2" text-anchor="middle" font-size="9" fill="#333">
+           5 km
+          </text>
+         </g>
+        </svg>
+       </div>
+       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px;">
+        <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; background: #4CAF50; border-radius: 50%; display: inline-block;"></span> <span>Innenfor leveringsområde</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 12px; height: 12px; background: #f44336; border-radius: 50%; display: inline-block;"></span> <span>Utenfor område</span>
+        </div>
+       </div>
+       <p style="margin-top: 12px; font-size: 14px; opacity: 0.8;"><strong>Områder vi leverer til:</strong> Bergen Sentrum, Nordnes, Sandviken, Møhlenpris, Fyllingsdalen, Laksevåg, Årstad, Ytre Arna og omkringliggende områder innen 5 km radius. Leverer ikke til Sotra og Askøy.</p>
+      </div>
+      <form id="checkout-form" class="checkout-form">
+       <h3 class="font-bold text-xl mb-4 mt-6">Leveringsinformasjon</h3><label for="customer-name" class="form-label">Fullt Navn</label> <input type="text" id="customer-name" class="form-input" placeholder="Ola Nordmann" required> <label for="customer-phone" class="form-label">Telefonnummer</label> <input type="tel" id="customer-phone" class="form-input" placeholder="12345678" required> <label for="customer-address" class="form-label">Leveringsadresse</label> <textarea id="customer-address" class="form-input" rows="3" placeholder="Gateadresse, leilighet nummer..." required></textarea> <label for="special-instructions" class="form-label">Spesielle Ønsker (Valgfritt)</label> <textarea id="special-instructions" class="form-input" rows="2" placeholder="Ingen løk, ekstra saus, osv..."></textarea> <button type="submit" class="submit-order-btn"> Fullfør Bestilling 🎉 </button>
+      </form>
+     </div>
+    </div>
+   </div><!-- Order Confirmation Modal -->
+   <div id="confirmation-modal" class="checkout-modal">
+    <div class="checkout-content" style="max-width: 500px;">
+     <div class="text-center py-8">
+      <div class="text-7xl mb-4">
+       ✅
+      </div>
+      <h2 class="font-display text-3xl font-bold mb-4">Bestilling Bekreftet!</h2>
+      <p class="text-lg mb-6">Takk for din bestilling! Vi lager dine deilige kebaber med en gang.</p>
+      <p class="text-md opacity-75 mb-6">Estimert leveringstid: <strong>30-45 minutter</strong></p><button onclick="closeConfirmation()" class="submit-order-btn"> Lukk </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#fef6e4",
+      surface_color: "#ffffff",
+      text_color: "#2b2b2b",
+      primary_action_color: "#ff5722",
+      secondary_action_color: "#ffc107",
+      font_family: "Poppins",
+      font_size: 16,
+      shop_name: "Kebabhuset",
+      tagline: "Autentiske smaker, ferske ingredienser",
+      hero_title: "Opplev Autentiske Kebaber",
+      hero_subtitle: "Laget fersk daglig med premiumingredienser og tradisjonelle oppskrifter overlevert gjennom generasjoner",
+      menu_title: "Vår Meny",
+      contact_title: "Besøk Oss I Dag",
+      address: "Kebab Plassen 10",
+      phone: "46525535",
+      hours: "Man-S  n: 11:00 - 23:00"
+    };
+
+    // Order tracking
+    let orderCounts = [0, 0, 0, 0, 0, 0];
+    let orderPrices = [8.99, 10.99, 7.99, 12.99, 9.99, 11.99];
+    const menuItems = ['Kylling Kebab', 'Lamme Kebab', 'Vegetar Kebab', 'Kebab Boks', 'Kebab Salat', 'Kombomeny'];
+
+    function incrementItem(index, price) {
+      orderCounts[index]++;
+      document.getElementById(`count-${index}`).textContent = orderCounts[index];
+      updateTotal();
+    }
+
+    function decrementItem(index) {
+      if (orderCounts[index] > 0) {
+        orderCounts[index]--;
+        document.getElementById(`count-${index}`).textContent = orderCounts[index];
+        updateTotal();
+      }
+    }
+
+    function updateTotal() {
+      let total = 0;
+      let items = 0;
+      
+      for (let i = 0; i < orderCounts.length; i++) {
+        total += orderCounts[i] * orderPrices[i];
+        items += orderCounts[i];
+      }
+      
+      document.getElementById('total-amount').textContent = total.toFixed(2);
+      document.getElementById('total-items').textContent = items;
+      
+      const orderTotalEl = document.getElementById('order-total');
+      if (items > 0) {
+        orderTotalEl.classList.add('visible');
+      } else {
+        orderTotalEl.classList.remove('visible');
+      }
+    }
+
+    function openCheckout() {
+      const checkoutModal = document.getElementById('checkout-modal');
+      const orderSummary = document.getElementById('order-summary');
+      
+      // Build order summary
+      let summaryHTML = '';
+      let subtotal = 0;
+      
+      for (let i = 0; i < orderCounts.length; i++) {
+        if (orderCounts[i] > 0) {
+          const itemTotal = orderCounts[i] * orderPrices[i];
+          subtotal += itemTotal;
+          summaryHTML += `
+            <div class="order-item">
+              <div>
+                <div style="font-weight: 600;">${menuItems[i]}</div>
+                <div style="font-size: 14px; opacity: 0.7;">Antall: ${orderCounts[i]} × ${orderPrices[i].toFixed(2)} kr</div>
+              </div>
+              <div style="font-weight: 600;">${itemTotal.toFixed(2)} kr</div>
+            </div>
+          `;
+        }
+      }
+      
+      const deliveryFee = 49.00;
+      const total = subtotal + deliveryFee;
+      
+      orderSummary.innerHTML = summaryHTML;
+      document.getElementById('checkout-subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('delivery-fee').textContent = deliveryFee.toFixed(2);
+      document.getElementById('checkout-total').textContent = total.toFixed(2);
+      checkoutModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeConfirmation() {
+      document.getElementById('confirmation-modal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      
+      // Reset order
+      orderCounts = [0, 0, 0, 0, 0, 0];
+      for (let i = 0; i < 6; i++) {
+        document.getElementById(`count-${i}`).textContent = '0';
+      }
+      updateTotal();
+      
+      // Reset form
+      document.getElementById('checkout-form').reset();
+    }
+
+    // Handle form submission
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkoutForm = document.getElementById('checkout-form');
+      checkoutForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Close checkout modal
+        closeCheckout();
+        
+        // Show confirmation
+        setTimeout(() => {
+          document.getElementById('confirmation-modal').classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }, 300);
+      });
+    });
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const baseFontSize = config.font_size || defaultConfig.font_size;
+
+      // Apply colors
+      document.getElementById('root').style.backgroundColor = backgroundColor;
+      document.getElementById('nav').style.backgroundColor = surfaceColor;
+      document.getElementById('nav').style.color = textColor;
+      document.getElementById('hero').style.color = textColor;
+      document.getElementById('menu').style.backgroundColor = surfaceColor;
+      document.getElementById('menu').style.color = textColor;
+      document.getElementById('contact').style.backgroundColor = backgroundColor;
+      document.getElementById('contact').style.color = textColor;
+      document.getElementById('footer').style.backgroundColor = surfaceColor;
+      document.getElementById('footer').style.color = textColor;
+      document.getElementById('footer').style.borderColor = textColor + '20';
+
+      // Apply primary and secondary colors
+      document.getElementById('cta-button').style.backgroundColor = primaryColor;
+      document.getElementById('cta-button').style.color = '#ffffff';
+      document.querySelectorAll('nav a').forEach(link => {
+        link.style.color = textColor;
+      });
+
+      // Menu cards
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      // Contact cards
+      document.querySelectorAll('#contact > div > div > div').forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      // Apply fonts
+      const baseFontStack = 'Arial, sans-serif';
+      const displayFontStack = 'Righteous, cursive';
+      
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${displayFontStack}`;
+      });
+
+      // Apply font sizes
+      document.getElementById('nav-shop-name').style.fontSize = `${baseFontSize * 1.5}px`;
+      document.getElementById('nav-tagline').style.fontSize = `${baseFontSize * 0.875}px`;
+      document.getElementById('hero-title').style.fontSize = `${baseFontSize * 3.5}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${baseFontSize * 1.25}px`;
+      document.getElementById('cta-button').style.fontSize = `${baseFontSize * 1.125}px`;
+      document.getElementById('menu-title').style.fontSize = `${baseFontSize * 3}px`;
+      document.getElementById('menu-subtitle').style.fontSize = `${baseFontSize * 1.125}px`;
+      document.querySelectorAll('.menu-card h4').forEach(el => {
+        el.style.fontSize = `${baseFontSize * 1.5}px`;
+      });
+      document.querySelectorAll('.menu-card p').forEach(el => {
+        el.style.fontSize = `${baseFontSize}px`;
+      });
+      document.getElementById('contact-title').style.fontSize = `${baseFontSize * 3}px`;
+      document.querySelectorAll('#contact h4').forEach(el => {
+        el.style.fontSize = `${baseFontSize * 1.25}px`;
+      });
+
+      // Apply text content
+      const shopName = config.shop_name || defaultConfig.shop_name;
+      const tagline = config.tagline || defaultConfig.tagline;
+      const heroTitle = config.hero_title || defaultConfig.hero_title;
+      const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+      const menuTitle = config.menu_title || defaultConfig.menu_title;
+      const contactTitle = config.contact_title || defaultConfig.contact_title;
+      const address = config.address || defaultConfig.address;
+      const phone = config.phone || defaultConfig.phone;
+      const hours = config.hours || defaultConfig.hours;
+
+      document.getElementById('nav-shop-name').textContent = shopName;
+      document.getElementById('nav-tagline').textContent = tagline;
+      document.getElementById('hero-title').textContent = heroTitle;
+      document.getElementById('hero-subtitle').textContent = heroSubtitle;
+      document.getElementById('menu-title').textContent = menuTitle;
+      document.getElementById('contact-title').textContent = contactTitle;
+      document.getElementById('contact-address').textContent = address;
+      document.getElementById('contact-phone').textContent = phone;
+      document.getElementById('contact-hours').textContent = hours;
+      document.getElementById('footer-shop-name').textContent = shopName;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["shop_name", config.shop_name || defaultConfig.shop_name],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["menu_title", config.menu_title || defaultConfig.menu_title],
+        ["contact_title", config.contact_title || defaultConfig.contact_title],
+        ["address", config.address || defaultConfig.address],
+        ["phone", config.phone || defaultConfig.phone],
+        ["hours", config.hours || defaultConfig.hours]
+      ]);
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange,
+      mapToCapabilities,
+      mapToEditPanelValues
+    });
+
+    onConfigChange(window.elementSdk.config);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bccd5aad34e56b1',t:'MTc2ODIyMjgwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
